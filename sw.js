@@ -1,6 +1,6 @@
 /* COMSA service worker — offline shell + fast repeat visits.
    Supabase / cross-origin requests are never cached (always live data). */
-const VERSION = 'comsa-v1';
+const VERSION = 'comsa-v3';
 const CORE = ['/offline.html', '/images/logo.jpg'];
 
 self.addEventListener('install', function (e) {

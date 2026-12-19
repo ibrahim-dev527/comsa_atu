@@ -167,6 +167,19 @@ tr:hover td{background:rgba(244,180,0,.02)}
   .modal-ov{align-items:flex-end;padding:0}
 }
 @media(max-width:480px){.ov-grid{grid-template-columns:1fr 1fr}.modal-foot{flex-direction:column}.modal-foot .btn{width:100%;justify-content:center}}
+
+.nav-badge{margin-left:auto;background:#ef4444;color:#fff;font-size:.68rem;font-weight:700;border-radius:99px;padding:2px 8px;min-width:20px;text-align:center}
+.msg-card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.msg-card.is-new{border-color:rgba(244,180,0,.55);box-shadow:0 0 0 1px rgba(244,180,0,.15)}
+.msg-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.msg-name{font-weight:700;font-size:1rem}.msg-meta{font-size:.74rem;color:var(--muted);margin-top:3px;line-height:1.6}
+.msg-st{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.msg-st.new{background:rgba(244,180,0,.15);color:var(--gold)}.msg-st.read{background:rgba(148,163,184,.18);color:var(--muted)}.msg-st.replied{background:rgba(16,185,129,.15);color:#34d399}
+.msg-body{margin:12px 0;padding:12px 14px;background:rgba(255,255,255,.04);border-radius:10px;font-size:.9rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.msg-act{display:flex;gap:8px;flex-wrap:wrap}.msg-act a,.msg-act button{padding:8px 14px;border-radius:99px;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid var(--bdr);background:transparent;color:var(--txt);text-decoration:none;font-family:inherit}
+.msg-act .wa{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.35);color:#25D366}.msg-act .del{color:#f87171;border-color:rgba(248,113,113,.3)}
+#msg-list{margin-top:16px}
+.msg-empty{padding:40px 10px;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -203,6 +216,7 @@ tr:hover td{background:rgba(244,180,0,.02)}
     <div class="sb-brand"><div class="sb-logo">COMSA</div><div class="sb-sub">Admin Dashboard</div></div>
     <nav class="sb-nav">
       <div class="nav-item act" data-p="overview" onclick="showPanel('overview')"><span class="nav-ic">📊</span><span>Overview</span></div>
+      <div class="nav-item" data-p="messages" onclick="showPanel('messages')"><span class="nav-ic">💬</span><span>Messages</span><span class="nav-badge" id="msg-badge" style="display:none">0</span></div>
       <div class="nav-item" data-p="events" onclick="showPanel('events')"><span class="nav-ic">📅</span><span>Events</span></div>
       <div class="nav-item" data-p="blog" onclick="showPanel('blog')"><span class="nav-ic">📝</span><span>Blog / Posts</span></div>
       <div class="nav-item" data-p="pq" onclick="showPanel('pq')"><span class="nav-ic">📄</span><span>Past Questions</span></div>
@@ -221,12 +235,23 @@ tr:hover td{background:rgba(244,180,0,.02)}
       <div class="panel-head"><div class="panel-title">📊 Overview</div><div style="font-size:.78rem;color:var(--muted)" id="ov-welcome">Welcome back</div></div>
       <div class="panel-body">
         <div class="ov-grid">
+          <div class="ov-card" style="cursor:pointer" onclick="showPanel('messages')"><div class="ov-ic">💬</div><div class="ov-n" id="ov-msg">—</div><div class="ov-l">New Messages</div></div>
           <div class="ov-card"><div class="ov-ic">📅</div><div class="ov-n" id="ov-ev">—</div><div class="ov-l">Events</div></div>
           <div class="ov-card"><div class="ov-ic">📝</div><div class="ov-n" id="ov-po">—</div><div class="ov-l">Posts</div></div>
           <div class="ov-card"><div class="ov-ic">📄</div><div class="ov-n" id="ov-pq">—</div><div class="ov-l">Past Questions</div></div>
           <div class="ov-card"><div class="ov-ic">📸</div><div class="ov-n" id="ov-ga">—</div><div class="ov-l">Gallery Photos</div></div>
         </div>
         <div class="alert a-gold"><span>💡</span><div>Use the sidebar to manage your website content. Everything you add here appears live on the website immediately.</div></div>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="panel" id="panel-messages">
+      <div class="panel-head"><div class="panel-title">💬 Messages <span class="nav-badge" id="msg-badge2" style="display:none">0</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><select id="msg-filter" onchange="renderMessages()" style="padding:8px 12px;border-radius:10px;background:var(--card);color:var(--txt);border:1px solid var(--bdr)"><option value="all">All</option><option value="new">New</option><option value="read">Read</option><option value="replied">Replied</option></select><button class="btn btn-g" onclick="loadMessages(true)">↻ Refresh</button></div></div>
+      <div class="panel-body">
+        <div class="alert a-gold"><span>💡</span><div>Messages sent from the website Contact page land here with the sender's name and number. Tap <strong>Reply on WhatsApp</strong> to answer them directly.</div></div>
+        <div id="msg-list"><div class="msg-empty">Loading…</div></div>
       </div>
     </div>
 
@@ -386,11 +411,9 @@ SUPA_KEY = eyJhbGci...zeqXKM (your anon key)</div>
       <div class="fg"><label>Programme</label>
         <select id="pq-prog">
           <option value="All Programmes">All Programmes</option>
-          <option value="BTech Public Relations">BTech Public Relations</option>
-          <option value="BTech Journalism &amp; Media">BTech Journalism &amp; Media</option>
-          <option value="BTech Marketing Communication">BTech Marketing Communication</option>
-          <option value="BTech Development Communication">BTech Development Communication</option>
-          <option value="BTech Graphic Communication">BTech Graphic Communication</option>
+          <option value="Public Relations with Digital Communication">Public Relations with Digital Communication</option>
+          <option value="Multimedia Communication">Multimedia Communication</option>
+          <option value="Graphic Communication">Graphic Communication</option>
         </select>
       </div>
       <div class="fg">
@@ -557,7 +580,7 @@ var _fails=0, _lockUntil=0;
 function showDashboard(){
   document.getElementById('login-screen').style.display='none';
   document.getElementById('dashboard').style.display='flex';
-  loadOverview(); loadEvents(); loadPosts(); loadPQ(); loadGallery();
+  loadOverview(); loadMessages(); loadEvents(); loadPosts(); loadPQ(); loadGallery();
 }
 
 (async function restoreSession(){
@@ -671,6 +694,65 @@ function previewGal(input){
 /* ════════════════════════════════════════════════════════════
    SECTION 5 — OVERVIEW
 ════════════════════════════════════════════════════════════ */
+
+/* ════════════ MESSAGES INBOX ════════════ */
+var msgCache=[];
+function waNum(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('233')===0)return d;if(d.charAt(0)==='0')return '233'+d.slice(1);return d;}
+function updateMsgBadge(){
+  var n=msgCache.filter(function(m){return m.status==='new';}).length;
+  ['msg-badge','msg-badge2'].forEach(function(id){var b=document.getElementById(id);if(!b)return;b.textContent=n;b.style.display=n?'inline-block':'none';});
+  var o=document.getElementById('ov-msg');if(o)o.textContent=msgCache.length||n?n:'0';
+  document.title=(n?'('+n+') ':'')+'COMSA Admin';
+  try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge();}}catch(e){}
+}
+async function loadMessages(manual){
+  var r=await supa('messages?order=created_at.desc&limit=300');
+  if(!r.ok||!Array.isArray(r.data)){
+    var l=document.getElementById('msg-list');
+    if(l)l.innerHTML='<div class="msg-empty">Could not load messages: '+esc(r.errMsg||'error')+'<br/><small>Run the latest SQL (it creates the messages table).</small></div>';
+    var o=document.getElementById('ov-msg');if(o)o.textContent='—';
+    return;
+  }
+  var prevNew=msgCache.filter(function(m){return m.status==='new';}).length;
+  msgCache=r.data;updateMsgBadge();renderMessages();
+  var nowNew=msgCache.filter(function(m){return m.status==='new';}).length;
+  if(!manual&&nowNew>prevNew&&prevNew>=0&&window._msgLoadedOnce)toast('📩 New message received!');
+  window._msgLoadedOnce=true;
+  if(manual)toast('Messages refreshed.');
+}
+function renderMessages(){
+  var f=document.getElementById('msg-filter').value,list=document.getElementById('msg-list');
+  var items=msgCache.filter(function(m){return f==='all'||m.status===f;});
+  if(!items.length){list.innerHTML='<div class="msg-empty">'+(msgCache.length?'No messages in this filter.':'No messages yet. They will appear here when someone uses the Contact page form.')+'</div>';return;}
+  list.innerHTML=items.map(function(m){
+    var when='';try{when=new Date(m.created_at).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){}
+    var to=m.send_to==='sec'?'Secretary':'P.R.O';
+    var txt='Hello '+(m.name||'')+', this is COMSA ('+to+') replying to your message on our website: "'+String(m.message||'').slice(0,120)+(String(m.message||'').length>120?'…':'')+'"';
+    var wa='https://wa.me/'+waNum(m.phone)+'?text='+encodeURIComponent(txt);
+    return '<div class="msg-card '+(m.status==='new'?'is-new':'')+'">'+
+      '<div class="msg-top"><div><div class="msg-name">'+esc(m.name)+'</div>'+
+      '<div class="msg-meta">📱 '+esc(m.phone)+' &nbsp;·&nbsp; 📨 To: '+to+(m.subject?' &nbsp;·&nbsp; 🏷 '+esc(m.subject):'')+'<br/>'+(m.programme?esc(m.programme)+' ':'')+(m.level?'· '+esc(m.level)+' ':'')+(m.programme||m.level?'<br/>':'')+'🕐 '+esc(when)+'</div></div>'+
+      '<span class="msg-st '+esc(m.status)+'">'+esc(m.status)+'</span></div>'+
+      '<div class="msg-body">'+esc(m.message)+'</div>'+
+      '<div class="msg-act"><a class="wa" target="_blank" rel="noopener" href="'+wa+'" onclick="setMsgStatus(\''+m.id+'\',\'replied\',true)">💬 Reply on WhatsApp</a>'+
+      (m.status==='new'?'<button onclick="setMsgStatus(\''+m.id+'\',\'read\')">Mark read</button>':'')+
+      (m.status!=='replied'?'<button onclick="setMsgStatus(\''+m.id+'\',\'replied\')">Mark replied</button>':'<button onclick="setMsgStatus(\''+m.id+'\',\'new\')">Mark unread</button>')+
+      '<button class="del" onclick="delMsg(\''+m.id+'\')">Delete</button></div></div>';
+  }).join('');
+}
+async function setMsgStatus(id,st,quiet){
+  var r=await supa('messages?id=eq.'+id,'PATCH',{status:st});
+  if(r.ok){msgCache.forEach(function(m){if(m.id===id)m.status=st;});updateMsgBadge();renderMessages();if(!quiet)toast('Marked '+st+'.');}
+  else toast('Update failed: '+r.errMsg,'err');
+}
+async function delMsg(id){
+  if(!confirm('Delete this message permanently?'))return;
+  var r=await supa('messages?id=eq.'+id,'DELETE');
+  if(r.ok){msgCache=msgCache.filter(function(m){return m.id!==id;});updateMsgBadge();renderMessages();toast('Deleted.');}
+  else toast('Delete failed: '+r.errMsg,'err');
+}
+setInterval(function(){if(loadSess()&&document.getElementById('admin-main')&&!document.hidden)loadMessages();},60000);
+
 async function loadOverview(){
   var res=await Promise.all([supa('events?select=id'),supa('posts?select=id'),supa('past_questions?select=id'),supa('gallery_photos?select=id')]);
   document.getElementById('ov-ev').textContent=res[0].ok&&Array.isArray(res[0].data)?res[0].data.length:'—';
