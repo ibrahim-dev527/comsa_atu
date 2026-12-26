@@ -8,7 +8,6 @@
 <link rel="apple-touch-icon" href="images/logo.jpg"/>
 <link rel="canonical" href="https://atucomsa.com/past-questions.html"/>
 <meta name="theme-color" content="#0B1F3B"/>
-<link rel="manifest" href="/site.webmanifest"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -28,6 +27,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
 <style>
+body{overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#0B1F3B;--navy2:#071528;--navy3:#122847;--gold:#F4B400;--gold2:#FFD04D;--gold3:#C99300;--bg:#07101E;--card:#0F1E33;--surf:#152540;--txt:#F0EFE9;--muted:#8BAFC8;--bdr:rgba(244,180,0,.12);--red:#EF4444;--green:#10B981;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--nav:70px}
 [data-theme=light]{--bg:#F5F5F0;--card:#FFFFFF;--surf:#EBEBEB;--txt:#0B1F3B;--muted:#5A7080;--bdr:rgba(11,31,59,.12)}
@@ -568,6 +568,6 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')zmClose();});
 })();
 </script>
-<script src="/pwa.js" defer></script>
+<script>try{if("serviceWorker"in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});}if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){});}}catch(e){}</script>
 </body>
 </html>

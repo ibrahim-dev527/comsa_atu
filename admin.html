@@ -6,7 +6,6 @@
 <title>COMSA Admin Dashboard</title>
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="theme-color" content="#0B1F3B"/>
-<link rel="manifest" href="/admin.webmanifest"/>
 <link rel="icon" type="image/jpeg" href="/images/logo.jpg"/>
 <link rel="apple-touch-icon" href="/images/logo.jpg"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -1063,6 +1062,6 @@ async function runTest(){
 function safeUrl(u){if(!u)return'';var s=String(u).trim();if(/^(javascript|data):/i.test(s))return'';return s;}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 </script>
-<script src="/pwa.js" defer></script>
+<script>try{if("serviceWorker"in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});}if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){});}}catch(e){}</script>
 </body>
 </html>
